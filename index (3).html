@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APPSC Group 2 Practice</title>
+<meta name="claude:search" content="A mobile-friendly practice quiz for APPSC Group 2 (Andhra Pradesh) exam preparation. Pick a subject, answer multiple-choice questions in English or Telugu, and see instantly whether each answer is right or wrong with an explanation. Tracks score with one-third negative marking, has a timed mock mode, progress stats, and lets you import your own question bank. Resembles a test-prep question bank app.">
+<style>
+:root{--bg:#faf9f6;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--ln:#e4e2db;--ac:#1f5fbf;--acx:#fff;--ok:#1b7a43;--okb:#e5f4ea;--no:#b3261e;--nob:#fbe9e7;--wr:#8a5a00;--wrb:#fff4d9}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1f1d;--tx:#efeee9;--mu:#a3a29b;--ln:#34332f;--ac:#6ea0f0;--acx:#0d1b33;--ok:#6fd195;--okb:#16301f;--no:#f2958d;--nob:#3a1b18;--wr:#f0c36b;--wrb:#33280d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Telugu","Noto Sans",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.qimg{display:block;max-width:100%;max-height:340px;margin:8px auto 12px;border-radius:10px;border:1px solid var(--ln);background:#fff}
+.tick{overflow:hidden;white-space:nowrap;border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:8px 0;margin-bottom:12px;font-size:14px}
+.tick span{display:inline-block;padding-left:100%;animation:tk 28s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+.stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat4 div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:var(--mu)}
+.stat4 b{display:block;font-size:20px;color:var(--tx)}
+.sec{font-size:12px;font-weight:600;color:var(--mu);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.chip.sm{font-size:13px;padding:5px 11px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-bottom:8px}
+.qgrid button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:8px;padding:8px 0;font:inherit;font-size:13px;cursor:pointer}
+.qgrid .ans{background:#16a34a;border-color:#16a34a;color:#fff}.qgrid .skp{background:#eab308;border-color:#eab308;color:#000}.qgrid .cur{outline:2px solid var(--ac);outline-offset:1px}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.top h1{font-size:19px;margin:0}
+.lang{display:inline-flex;border:1px solid var(--ln);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang button{border:0;background:none;color:var(--tx);padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.lang button.on{background:var(--ac);color:var(--acx)}
+.nav{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.nav button{flex:none;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.nav button.on{border-color:var(--ac);color:var(--ac);font-weight:600}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 8px}
+.mu{color:var(--mu);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.btn{display:block;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--ac);color:var(--acx);font:inherit;font-weight:600;cursor:pointer;margin-top:8px;padding:10px}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px}.row>*{flex:1}
+select,textarea,input[type=number]{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px}
+textarea{min-height:140px;font:13px/1.4 ui-monospace,monospace}
+.bar{display:flex;justify-content:space-between;gap:6px;font-size:14px;margin-bottom:10px}
+.bar span{flex:1;text-align:center;border-radius:10px;padding:6px 4px;background:var(--card);border:1px solid var(--ln)}
+.bar .g{color:var(--ok)}.bar .r{color:var(--no)}
+.prog{height:6px;background:var(--ln);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--ac)}
+.q{font-size:17px;font-weight:600;margin:6px 0 12px}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;margin-right:6px;background:var(--bg);border:1px solid var(--ln);color:var(--mu)}
+.tag.p{background:var(--wrb);color:var(--wr);border-color:transparent}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:12px;margin-bottom:8px;font:inherit;cursor:pointer;align-items:flex-start}
+.opt b{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font-size:13px}
+.opt.sel{border-color:var(--ac)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.no{background:var(--nob);border-color:var(--no)}
+.opt:disabled{cursor:default}
+.ex{border-radius:12px;padding:12px;margin:6px 0 10px;font-size:15px}
+.ex.ok{background:var(--okb)}.ex.no{background:var(--nob)}.ex.sk{background:var(--wrb)}
+.ex strong{display:block;margin-bottom:3px}
+.big{font-size:34px;font-weight:700;margin:2px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td,.tbl th{padding:7px 4px;border-bottom:1px solid var(--ln);text-align:left}
+.tbl td:last-child,.tbl th:last-child{text-align:right}
+.meter{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;min-width:70px;display:inline-block;width:80px;vertical-align:middle}
+.meter i{display:block;height:100%;background:var(--ok)}
+.hide{display:none}
+pre{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px;overflow:auto;font-size:12px;margin:8px 0}
+.qtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.mk{display:flex;gap:8px;margin-top:10px}
+.mk button{flex:1;min-height:50px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.mk .kn{border-color:var(--ok);color:var(--ok)}.mk .dk{border-color:var(--no);color:var(--no)}
+.mk button:active{transform:scale(.98)}
+.st2{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;font-weight:600}
+.st2.k{background:var(--okb);color:var(--ok)}.st2.r{background:var(--nob);color:var(--no)}
+.opt.st{cursor:default}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.show{opacity:1}
+.gate{max-width:420px;margin:10vh auto 0;padding:0 14px}
+.in{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:11px}
+.code-in{font-size:22px;letter-spacing:.1em;text-align:center;text-transform:uppercase;font-family:ui-monospace,monospace}
+.err{color:var(--no);font-size:14px;min-height:1.4em}.good{color:var(--ok);font-size:14px}
+.crow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.crow .cc{flex:1;min-width:0}.crow code{font:600 15px ui-monospace,monospace;letter-spacing:.04em;word-break:break-all}
+.bd{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;margin-left:6px;font-weight:600}
+.bd.u{background:var(--okb);color:var(--ok)}.bd.x{background:var(--wrb);color:var(--wr)}.bd.r{background:var(--nob);color:var(--no)}
+.fresh{background:var(--okb);border-radius:10px;padding:10px;font:600 14px/1.7 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all}
+</style>
+<div id="boot" class="gate"><div class="card mu">Loading… · లోడ్ అవుతోంది…</div></div>
+<div id="setup" class="gate hide"><div class="card"><h2>Cannot start</h2><p class="mu">Please check your internet connection and reload. If this continues, the administrator must finish the setup.</p></div></div>
+<div id="gate" class="gate hide"><div class="card">
+  <h2 style="font-size:20px">APPSC Group 2 Practice</h2>
+  <p class="mu">Enter your activation code to continue.<br>కొనసాగడానికి మీ యాక్టివేషన్ కోడ్ నమోదు చేయండి.</p>
+  <input id="code" class="in code-in" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" aria-label="Activation code">
+  <button class="btn" id="go">Activate · యాక్టివేట్</button>
+  <p id="gmsg" class="err"></p>
+  <p class="mu" id="contact"></p>
+</div></div>
+<div id="admin" class="wrap hide"></div>
+<div class="wrap hide" id="root">
+  <div class="top">
+    <h1 id="ttl">APPSC Group 2 Practice</h1>
+    <div class="lang"><button id="l-en" class="on">EN</button><button id="l-te">తెలుగు</button></div>
+  </div>
+  <div class="nav" id="nav"></div>
+  <div id="app"></div>
+</div>
+
+<script type="module">
+/* ---------- storage (separate for every signed-in user) ---------- */
+let NS='';let ADMIN_PREVIEW=false;
+const ls={get(k,d){try{const v=localStorage.getItem(NS+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- subjects & UI text ---------- */
+const SUBS={History:['Indian History','భారత చరిత్ర'],AP:['AP History','ఆంధ్ర చరిత్ర'],Geo:['Geography','భూగోళశాస్త్రం'],Polity:['Polity','రాజ్యాంగం'],Eco:['Economy','ఆర్థిక శాస్త్రం'],Sci:['Science','సైన్స్'],Reason:['Reasoning','రీజనింగ్'],Maths:['Maths','గణితం']};
+SUBS.Social=['Society','సమాజం'];SUBS.CA=['Current Affairs','కరెంట్ అఫైర్స్'];
+let NOTICE='';
+const SYL={History:[['Ancient','Prehistoric & Indus Valley|Vedic Age|Buddhism & Jainism|Mauryas|Post-Mauryas|Guptas & Harsha'],['Medieval','Cholas|Delhi Sultanate|Mughals|Bhakti & Sufi|Marathas|Europeans'],['Modern','Revolt of 1857|British Rule|Reform Movements|National Movement|Independence & Partition']],
+AP:[['Ancient Andhra','Satavahanas|Ikshvakus|Vishnukundins|Eastern Chalukyas|Culture & Literature'],['Medieval Andhra','Dynasties|Society & Economy|Telugu Literature|Art & Architecture'],['Modern Andhra','Europeans in Andhra|1857 & After|Nationalist Movement|Social Awakening'],['Andhra Movement','Andhra Mahasabhas|Andhra State 1953|Visalandhra & AP 1956']],
+Geo:[['Physical','Earth & Solar System|Landforms|Atmosphere & Climate|Oceans|Disasters'],['India & AP','Physiography|Rivers & Drainage|Climate|Soils & Vegetation'],['Economic','Resources|Agriculture|Industries|Transport & Trade|Tourism'],['Human','Population|Urbanisation|Tribes & Groups']],
+Polity:[['Foundations','Preamble & Features|Fundamental Rights & DPSP|Amendments & Basic Structure'],['Government','Legislature|Executive|Judiciary'],['Federalism','Union-State Relations|Constitutional Bodies|Commissions'],['Politics','Parties & Elections|Anti-Defection'],['Local Govt','Panchayati Raj|Urban Local Bodies']],
+Eco:[['Indian Economy','National Income|Planning & Reforms|NITI Aayog'],['Money & Finance','Banking & RBI|Inflation|Budget & Taxes|GST'],['Sectors','Agriculture|Industry|Services'],['AP Economy','GSDP & Budget|AP Agriculture|AP Industries']],
+Sci:[['Technology','Space|Defence|ICT & Cyber|Nuclear'],['Energy','Renewable|Non-renewable'],['Environment','Ecosystem & Biodiversity|Pollution & Waste|Climate Change|Health']],
+Reason:[['Logical','Statements & Conclusions|Assumptions & Arguments|Coding & Decoding|Blood Relations'],['Mental Ability','Series|Odd One Out|Shapes|Direction & Arrangement|Data Analysis']],
+Maths:[['Numeracy','Number System|Averages & Ratio|Percentages|Interest|Time, Work & Distance|Age & Mixtures']],
+Social:[['Structure','Family & Marriage|Caste & Tribes|Religion|Women'],['Issues','Casteism & Communalism|Crimes & Child Issues|Social Movements'],['Welfare','Schemes|SC/ST/Minorities|Women & Child|Disability']],
+CA:[['Current Affairs','International|National|Andhra Pradesh|Schemes|Awards|Sports|Science & Tech|Reports & Indices']]};
+const imgTag=q=>q.img?'<img class="qimg" src="'+esc(q.img)+'" alt="">':'';
+const UI={
+ home:['Home','హోమ్'],stats:['Progress','ప్రగతి'],repeat:['Repeated','పునరావృతం'],imp:['Add questions','ప్రశ్నలు చేర్చు'],
+ subj:['Subject','సబ్జెక్టు'],all:['All subjects','అన్ని సబ్జెక్టులు'],prev:['Previously asked','గతంలో వచ్చినవి'],
+ count:['Questions','ప్రశ్నలు'],practice:['Start practice (instant feedback)','ప్రాక్టీస్ మొదలుపెట్టు (వెంటనే సమాధానం)'],
+ mock:['Start timed mock (1 min per question)','టైమ్డ్ మాక్ మొదలుపెట్టు (ప్రశ్నకు 1 నిమిషం)'],
+ next:['Next','తరువాత'],prevq:['Back','వెనుకకు'],skip:['Skip','వదిలేయి'],finish:['Finish','ముగించు'],
+ correct:['Correct','సరైనవి'],wrong:['Wrong','తప్పులు'],net:['Net marks','నికర మార్కులు'],
+ right:['Correct!','సరైన సమాధానం!'],bad:['Incorrect.','తప్పు సమాధానం.'],skipped:['Skipped.','వదిలేశారు.'],
+ whyok:['Why this is correct','ఇది ఎందుకు సరైనది'],whybad:['Why your answer is incorrect','మీ సమాధానం ఎందుకు తప్పు'],
+ yourans:['Your answer','మీ సమాధానం'],corrans:['Correct answer','సరైన సమాధానం'],
+ result:['Result','ఫలితం'],acc:['Accuracy','కచ్చితత్వం'],bysub:['By subject','సబ్జెక్టుల వారీగా'],
+ review:['Review mistakes & skipped','తప్పులు, వదిలినవి సమీక్షించు'],retry:['Practice these again','వీటిని మళ్లీ ప్రాక్టీస్ చేయి'],home2:['Back to home','హోమ్‌కు'],
+ hist:['Recent sessions','ఇటీవలి సెషన్లు'],life:['All-time by subject','మొత్తం సబ్జెక్టుల వారీగా'],none:['No sessions yet. Finish a practice or mock to see progress here.','ఇంకా సెషన్లు లేవు. ప్రాక్టీస్ లేదా మాక్ పూర్తి చేస్తే ఇక్కడ చూడవచ్చు.'],
+ time:['Time left','మిగిలిన సమయం'],marking:['+1 for right, −⅓ for wrong, 0 for skipped','సరైనదానికి +1, తప్పునకు −⅓, వదిలితే 0'],
+ known:['Mastered','పట్టు సాధించినవి'],revisit:['Revisit','మళ్లీ చూడాలి'],
+ iknow:['I know this','నాకు తెలుసు'],idont:['Don’t know','తెలియదు'],remove:['Remove','తొలగించు'],
+ swipehint:['← Swipe left: don’t know  ·  Swipe right: I know →','← ఎడమ: తెలియదు  ·  కుడి: తెలుసు →'],
+ knownmsg:['Mastered ✓','పట్టు సాధించారు ✓'],revmsg:['Added to Revisit','మళ్లీ చూడాలి జాబితాలో చేర్చారు'],removedmsg:['Removed','తొలగించారు'],
+ answerfirst:['Answer the question first, then mark it','ముందు సమాధానం ఇవ్వండి, తరువాత మార్క్ చేయండి'],
+ knownnote:['Questions you marked "I know this". Swipe left on one when you forget it to move it back to Revisit.','మీరు "నాకు తెలుసు" అని మార్క్ చేసిన ప్రశ్నలు. మర్చిపోతే ఎడమవైపు స్వైప్ చేసి మళ్లీ చూడాలి జాబితాలోకి పంపండి.'],
+ revisitnote:['Questions you marked "Don’t know". Swipe right once you really know one to move it to Mastered.','మీరు "తెలియదు" అని మార్క్ చేసిన ప్రశ్నలు. నిజంగా తెలిసినప్పుడు కుడివైపు స్వైప్ చేసి పట్టు సాధించినవి లోకి పంపండి.'],
+ emptyknown:['Nothing mastered yet. While taking a test, swipe right (or tap "I know this") on a question you fully understand.','ఇంకా ఏమీ లేవు. టెస్ట్ రాస్తున్నప్పుడు పూర్తిగా అర్థమైన ప్రశ్నపై కుడివైపు స్వైప్ చేయండి (లేదా "నాకు తెలుసు" నొక్కండి).'],
+ emptyrevisit:['Nothing to revisit yet. While taking a test, swipe left (or tap "Don’t know") on a question you could not answer or understand.','ఇంకా ఏమీ లేవు. టెస్ట్ రాస్తున్నప్పుడు తెలియని ప్రశ్నపై ఎడమవైపు స్వైప్ చేయండి (లేదా "తెలియదు" నొక్కండి).'],
+ swiperev:['Swipe right: I know it now  ·  Swipe left: next','కుడి: ఇప్పుడు తెలుసు  ·  ఎడమ: తరువాత'],
+ swipeknown:['Swipe left: back to Revisit  ·  Swipe right: next','ఎడమ: మళ్లీ చూడాలి  ·  కుడి: తరువాత'],
+ nowknow:['I know this now','ఇప్పుడు తెలుసు'],nowdont:['Don’t know now','ఇప్పుడు తెలియదు'],
+ practiceset:['Practice this set','ఈ సెట్‌ను ప్రాక్టీస్ చేయి'],mastery:['Mastered vs Revisit','పట్టు vs మళ్లీ చూడాలి'],addrev:['Add to Revisit','మళ్లీ చూడాలి లో చేర్చు'],adminback:['← Admin','← అడ్మిన్']
+};
+const S={lang:ls.get('ag2_lang','en'),view:'home',sub:'All',topic:'',showNav:false,prevOnly:false,n:20,mode:'practice',list:[],i:0,timer:null,left:0,done:false,rd:{set:'',sub:'All',i:0}};
+const L=()=>S.lang==='te'?1:0;
+const t=k=>UI[k][L()];
+const subName=s=>SUBS[s]?SUBS[s][L()]:s;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- question bank (loaded from the server after activation) ---------- */
+let BANK=[];
+
+/* ---------- helpers ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(){return BANK.filter(q=>(S.sub==='All'||q.sub===S.sub)&&(!S.topic||q.topic===S.topic)&&(!S.prevOnly||q.prev.length))}
+function tally(){let c=0,w=0,s=0;S.list.forEach(it=>{if(it.sel==null)s++;else if(it.sel===it.q.a)c++;else w++});return{c,w,s,net:c-w/3}}
+const fmt=n=>(Math.round(n*100)/100).toString();
+function qText(q){return L()&&q.te?q.te:q.en}
+function exText(q){return L()&&q.exTe?q.exTe:(q.exEn||'')}
+function prevTags(q){return q.prev.length?q.prev.map(p=>'<span class="tag p">'+esc((L()?'గతంలో: ':'Asked: ')+(p.d||p.y||'')+(p.p?' · '+p.p:''))+'</span>').join(''):''}
+
+/* ---------- nav ---------- */
+function nav(){
+  const items=[['home','home'],['known','known'],['revisit','revisit'],['stats','stats'],['repeat','repeat']];if(ADMIN_PREVIEW)items.push(['adminback','adminback']);
+  $('nav').innerHTML=items.map(([k,u])=>'<button data-v="'+k+'" class="'+(S.view===k?'on':'')+'">'+t(u)+(u==='known'||u==='revisit'?' ('+ids(u).length+')':'')+'</button>').join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='adminback'){location.reload();return}stopTimer();S.view=b.dataset.v;render()});
+  $('l-en').className=L()?'':'on';$('l-te').className=L()?'on':'';
+  document.documentElement.lang=L()?'te':'en';
+}
+function stopTimer(){if(S.timer){clearInterval(S.timer);S.timer=null}}
+
+/* ---------- views ---------- */
+function render(){
+  nav();
+  const v=S.view;
+  if(v==='home')home();else if(v==='quiz')quiz();else if(v==='result')result();
+  else if(v==='stats')stats();else if(v==='repeat')repeat();else if(v==='known')reader('known');else if(v==='revisit')reader('revisit');
+}
+function home(){
+  const subs=Object.keys(SUBS).concat([...new Set(BANK.map(q=>q.sub).filter(s=>!SUBS[s]))]);
+  const p=pool(),cnt=x=>BANK.filter(q=>q.sub===x).length;
+  const seen=ls.get('ag2_seen',null),fresh=seen==null?0:Math.max(0,BANK.length-seen);
+  const msgs=[];if(NOTICE)msgs.push('📢 '+NOTICE);if(fresh)msgs.push('🆕 '+fresh+(L()?' కొత్త ప్రశ్నలు చేర్చబడ్డాయి':' new questions added')+' · '+BANK.slice(-3).map(q=>qText(q).slice(0,50)).join(' | '));
+  const kn=ids('known').length,rv=ids('revisit').length,hs=ls.get('ag2_hist',[]).length;
+  const tp=S.sub!=='All'&&SYL[S.sub]?SYL[S.sub].map(([sec,ts])=>'<div class="sec">'+esc(sec)+'</div><div class="chips">'+ts.split('|').map(x=>'<button class="chip sm '+(S.topic===x?'on':'')+'" data-t="'+esc(x)+'">'+esc(x)+' ('+BANK.filter(q=>q.sub===S.sub&&q.topic===x).length+')</button>').join('')+'</div>').join(''):'';
+  $('app').innerHTML=(msgs.length?'<div class="tick"><span>'+esc(msgs.join('     •     '))+'</span></div>':'')+
+  '<div class="stat4"><div><b>'+BANK.length+'</b>'+(L()?'ప్రశ్నలు':'Questions')+'</div><div><b>'+kn+'</b>'+(L()?'నేర్చుకున్నవి':'Mastered')+'</div><div><b>'+rv+'</b>'+(L()?'మళ్ళీ చూడాలి':'Revisit')+'</div><div><b>'+hs+'</b>'+(L()?'సెషన్లు':'Sessions')+'</div></div>'+
+  '<div class="card"><h2>'+t('subj')+'</h2><div class="chips">'+
+  '<button class="chip '+(S.sub==='All'?'on':'')+'" data-s="All">'+t('all')+' ('+BANK.length+')</button>'+
+  subs.map(x=>'<button class="chip '+(S.sub===x?'on':'')+'" data-s="'+esc(x)+'">'+esc(subName(x))+' ('+cnt(x)+')</button>').join('')+
+  '<button class="chip '+(S.prevOnly?'on':'')+'" id="po">★ '+t('prev')+'</button></div>'+(tp?'<h2 style="margin-top:14px">'+(L()?'టాపిక్స్':'Topics')+(S.topic?' · <a href="#" id="tclr">'+(L()?'అన్నీ':'clear')+'</a>':'')+'</h2>'+tp:'')+'</div>'+
+  '<div class="card"><h2>'+t('count')+': '+p.length+' / '+BANK.length+'</h2>'+
+  '<div class="row"><select id="n">'+[10,20,30,50,100].map(n=>'<option value="'+n+'"'+(S.n===n?' selected':'')+'>'+n+'</option>').join('')+'</select></div>'+
+  '<p class="mu">'+t('marking')+'</p>'+
+  '<button class="btn" id="sp"'+(p.length?'':' disabled')+'>'+t('practice')+'</button>'+
+  '<button class="btn sec" id="sm"'+(p.length?'':' disabled')+'>'+t('mock')+'</button></div>';
+  $('app').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.sub=b.dataset.s;S.topic='';home()});
+  $('app').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.topic=S.topic===b.dataset.t?'':b.dataset.t;home()});
+  if($('tclr'))$('tclr').onclick=e=>{e.preventDefault();S.topic='';home()};
+  $('po').onclick=()=>{S.prevOnly=!S.prevOnly;home()};
+  $('n').onchange=e=>{S.n=+e.target.value};
+  $('sp').onclick=()=>start('practice');$('sm').onclick=()=>start('mock');
+}
+function start(mode,custom){
+  ls.set('ag2_seen',BANK.length);const src=custom||pool();
+  S.mode=mode;S.i=0;S.done=false;
+  S.list=shuffle(src).slice(0,custom?src.length:S.n).map(q=>({q,order:shuffle([0,1,2,3].slice(0,q.opts.length)),sel:null,seen:false}));
+  stopTimer();
+  if(mode==='mock'){S.left=S.list.length*60;S.timer=setInterval(()=>{S.left--;const e=$('tm');if(e)e.textContent=clock(S.left);if(S.left<=0){finish()}},1000)}
+  S.view='quiz';render();
+}
+const clock=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function bar(){
+  const k=tally();const answered=S.list.filter(x=>x.sel!=null).length;
+  const live=S.mode==='practice';
+  return '<div class="bar">'+(live?'<span class="g">✓ '+k.c+'</span><span class="r">✗ '+k.w+'</span><span>'+t('net')+' '+fmt(k.net)+'</span>':'<span>'+answered+'/'+S.list.length+'</span><span>⏱ <b id="tm">'+clock(S.left)+'</b></span>')+'</div>'+
+  '<div class="prog"><i style="width:'+Math.round((S.i+1)/S.list.length*100)+'%"></i></div>';
+}
+function qnav(){
+  const done=S.list.filter(x=>x.sel!=null).length;
+  return '<button class="chip" id="tg" style="margin:0 0 8px">☰ '+(L()?'ప్రశ్న సంఖ్యలు':'Question numbers')+' · '+done+'/'+S.list.length+(S.showNav?' ▲':' ▼')+'</button>'+(S.showNav?'<div class="qgrid">'+S.list.map((x,k)=>'<button data-j="'+k+'" class="'+(k===S.i?'cur ':'')+(x.sel!=null?'ans':(x.skipped?'skp':''))+'">'+(k+1)+'</button>').join('')+'</div><p class="mu" style="margin:-4px 0 8px;font-size:12px">'+(L()?'ఆకుపచ్చ = సమాధానం ఇచ్చినవి · పసుపు = వదిలేసినవి':'Green = answered · Yellow = skipped')+'</p>':'');
+}
+function quiz(){
+  const it=S.list[S.i],q=it.q,practice=S.mode==='practice';
+  const locked=practice&&(it.sel!=null||it.skipped);
+  let h=bar()+qnav()+'<div class="card" id="qc"><div class="qtop"><div><span class="tag">'+esc(subName(q.sub))+'</span>'+prevTags(q)+'<span class="tag">'+(S.i+1)+'/'+S.list.length+'</span></div>'+(markOf(q)?'<span class="st2 '+(markOf(q)==='known'?'k':'r')+'">'+(markOf(q)==='known'?'✓ ':'↺ ')+t(markOf(q))+'</span>':'')+'</div><div class="q">'+esc(qText(q))+'</div>'+imgTag(q);
+  it.order.forEach((oi,pos)=>{
+    let cls='opt';
+    if(locked){if(oi===q.a)cls+=' ok';else if(it.sel===oi)cls+=' no'}
+    else if(it.sel===oi)cls+=' sel';
+    h+='<button class="'+cls+'" data-o="'+oi+'"'+(locked?' disabled':'')+'><b>'+'ABCD'[pos]+'</b><span>'+esc(q.opts[oi])+'</span></button>';
+  });
+  if(locked){
+    if(it.sel==null){h+='<div class="ex sk"><strong>'+t('skipped')+' '+t('corrans')+': '+esc(q.opts[q.a])+'</strong>'+esc(exText(q))+'</div>'}
+    else if(it.sel===q.a){h+='<div class="ex ok"><strong>✓ '+t('right')+' '+t('whyok')+':</strong>'+esc(exText(q))+'</div>'}
+    else{h+='<div class="ex no"><strong>✗ '+t('bad')+' '+t('yourans')+': '+esc(q.opts[it.sel])+'. '+t('corrans')+': '+esc(q.opts[q.a])+'</strong>'+esc(exText(q))+'</div>'}
+  }
+  h+='<div class="mk"><button class="dk" id="mdk">✗ '+t('idont')+'</button><button class="kn" id="mkn">✓ '+t('iknow')+'</button></div><p class="mu" style="text-align:center;margin:8px 0 0">'+t('swipehint')+'</p>';
+  h+='</div>';
+  const last=S.i===S.list.length-1;
+  h+='<div class="row">'+(S.i>0&&!practice?'<button class="btn sec" id="bk">'+t('prevq')+'</button>':'')+
+   (practice&&!locked?'<button class="btn sec" id="sk">'+t('skip')+'</button>':'')+
+   (last?'<button class="btn" id="fin">'+t('finish')+'</button>':'<button class="btn" id="nx"'+(practice&&!locked?' disabled':'')+'>'+t('next')+'</button>')+'</div>';
+  $('app').innerHTML=h;
+  $('tg').onclick=()=>{S.showNav=!S.showNav;quiz()};$('app').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;quiz()});
+  $('app').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const o=+b.dataset.o;
+    if(practice){it.sel=o}else{it.sel=it.sel===o?null:o}
+    quiz();
+  });
+  if($('sk'))$('sk').onclick=()=>{it.skipped=true;quiz()};
+  if($('nx'))$('nx').onclick=()=>{S.i++;quiz()};
+  if($('bk'))$('bk').onclick=()=>{S.i--;quiz()};
+  if($('fin'))$('fin').onclick=finish;
+  const doMark=kind=>{
+    if(practice&&!(it.sel!=null||it.skipped)){toast(t('answerfirst'));return}
+    mark(q,kind);
+    if(S.i<S.list.length-1)S.i++;
+    quiz();
+  };
+  $('mdk').onclick=()=>doMark('revisit');
+  $('mkn').onclick=()=>doMark('known');
+  swipe($('qc'),()=>doMark('revisit'),()=>doMark('known'));
+}
+function finish(){
+  if(S.done)return;S.done=true;stopTimer();
+  const k=tally();const subs={};
+  S.list.forEach(it=>{const s=it.q.sub;subs[s]=subs[s]||[0,0];subs[s][1]++;if(it.sel===it.q.a)subs[s][0]++});
+  const h=ls.get('ag2_hist',[]);
+  h.unshift({d:Date.now(),mode:S.mode,total:S.list.length,c:k.c,w:k.w,net:k.net,subs});
+  ls.set('ag2_hist',h.slice(0,200));
+  S.view='result';render();
+}
+function result(){
+  const k=tally(),tot=S.list.length;
+  const bySub={};S.list.forEach(it=>{const s=it.q.sub;bySub[s]=bySub[s]||[0,0];bySub[s][1]++;if(it.sel===it.q.a)bySub[s][0]++});
+  const bad=S.list.filter(it=>it.sel!==it.q.a);
+  let h='<div class="card"><h2>'+t('result')+'</h2><div class="big">'+fmt(k.net)+' / '+tot+'</div><p class="mu">'+t('net')+' · ✓ '+k.c+' · ✗ '+k.w+' · '+(L()?'వదిలినవి ':'Skipped ')+k.s+' · '+t('acc')+' '+(k.c+k.w?Math.round(k.c/(k.c+k.w)*100):0)+'%</p></div>';
+  h+='<div class="card"><h2>'+t('bysub')+'</h2><table class="tbl">'+Object.entries(bySub).map(([s,v])=>'<tr><td>'+esc(subName(s))+'</td><td><span class="meter"><i style="width:'+Math.round(v[0]/v[1]*100)+'%"></i></span></td><td>'+v[0]+'/'+v[1]+'</td></tr>').join('')+'</table></div>';
+  if(bad.length){
+    h+='<div class="card"><h2>'+t('review')+' ('+bad.length+')</h2>'+bad.map(it=>{const q=it.q;
+      const you=it.sel==null?(L()?'వదిలేశారు':'Skipped'):esc(q.opts[it.sel]);
+      return '<div class="ex '+(it.sel==null?'sk':'no')+'"><strong>'+esc(qText(q))+'</strong>'+t('yourans')+': '+you+'<br>'+t('corrans')+': <b>'+esc(q.opts[q.a])+'</b><br>'+esc(exText(q))+'<br><button class="chip" data-rv="'+q.id+'">↺ '+t('addrev')+'</button></div>'}).join('')+
+    '<button class="btn" id="rt">'+t('retry')+'</button></div>';
+  }
+  h+='<button class="btn sec" id="hm">'+t('home2')+'</button>';
+  $('app').innerHTML=h;
+  $('app').querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const q=BANK.find(x=>x.id===b.dataset.rv);if(q){mark(q,'revisit');b.disabled=true;b.textContent='✓ '+t('revmsg')}});
+  if($('rt'))$('rt').onclick=()=>start('practice',bad.map(x=>x.q));
+  $('hm').onclick=()=>{S.view='home';render()};
+}
+function masteryCard(){
+  const kn=ids('known'),rv=ids('revisit');
+  const by={};BANK.forEach(q=>{const o=by[q.sub]=by[q.sub]||[0,0,0];o[2]++;if(kn.includes(q.id))o[0]++;else if(rv.includes(q.id))o[1]++});
+  return '<div class="card"><h2>'+t('mastery')+'</h2><p class="mu">✓ '+kn.length+'  ·  ↺ '+rv.length+'  ·  '+BANK.length+' '+(L()?'మొత్తం':'total')+'</p><table class="tbl">'+
+    Object.entries(by).map(([s,v])=>'<tr><td>'+esc(subName(s))+'</td><td><span class="meter"><i style="width:'+Math.round(v[0]/v[2]*100)+'%"></i></span></td><td>✓'+v[0]+' ↺'+v[1]+'</td></tr>').join('')+'</table></div>';
+}
+function stats(){
+  const h=ls.get('ag2_hist',[]);
+  if(!h.length){$('app').innerHTML=masteryCard()+'<div class="card mu">'+t('none')+'</div>';return}
+  const life={};h.forEach(x=>Object.entries(x.subs||{}).forEach(([s,v])=>{life[s]=life[s]||[0,0];life[s][0]+=v[0];life[s][1]+=v[1]}));
+  const dt=ms=>new Date(ms).toLocaleDateString(L()?'te-IN':'en-IN',{day:'numeric',month:'short'});
+  $('app').innerHTML=masteryCard()+
+  '<div class="card"><h2>'+t('life')+'</h2><table class="tbl">'+Object.entries(life).map(([s,v])=>'<tr><td>'+esc(subName(s))+'</td><td><span class="meter"><i style="width:'+Math.round(v[0]/v[1]*100)+'%"></i></span></td><td>'+Math.round(v[0]/v[1]*100)+'% ('+v[1]+')</td></tr>').join('')+'</table></div>'+
+  '<div class="card"><h2>'+t('hist')+'</h2><table class="tbl">'+h.slice(0,15).map(x=>'<tr><td>'+dt(x.d)+' · '+(x.mode==='mock'?'Mock':'Practice')+'</td><td>✓'+x.c+' ✗'+x.w+'</td><td>'+fmt(x.net)+'/'+x.total+'</td></tr>').join('')+'</table></div>';
+}
+function repeat(){
+  const rep=BANK.filter(q=>q.prev.length).sort((a,b)=>b.prev.length-a.prev.length);
+  $('app').innerHTML='<div class="card"><h2>'+t('repeat')+' ('+rep.length+')</h2>'+
+  (rep.length?rep.map(q=>'<div class="ex sk"><strong>'+esc(qText(q))+'</strong>'+prevTags(q)+'</div>').join('')+'<button class="btn" id="rp">'+t('practice')+'</button>':
+  '<p class="mu">'+(L()?'గత ప్రశ్నపత్రాలలో వచ్చినవిగా నిర్ధారించిన ప్రశ్నలు జోడించినప్పుడు ఇక్కడ హైలైట్ అవుతాయి.':'Questions confirmed from earlier papers will be highlighted here once they are added.')+'</p>')+'</div>';
+  if($('rp'))$('rp').onclick=()=>{S.sub='All';S.prevOnly=true;start('practice')};
+}
+
+/* ---------- "I know" / "Revisit" marks, swipe, reader ---------- */
+const KEYS={known:'ag2_known',revisit:'ag2_revisit'};
+function ids(k){const a=ls.get(KEYS[k],[]);return Array.isArray(a)?a:[]}
+function markOf(q){return ids('known').includes(q.id)?'known':(ids('revisit').includes(q.id)?'revisit':'')}
+function toast(m){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=m;e.className='show';clearTimeout(toast._t);toast._t=setTimeout(()=>{e.className=''},1500)}
+function navCounts(){['known','revisit'].forEach(k=>{const b=document.querySelector('#nav button[data-v="'+k+'"]');if(b)b.textContent=t(k)+' ('+ids(k).length+')'})}
+function mark(q,kind){
+  const kn=ids('known').filter(x=>x!==q.id),rv=ids('revisit').filter(x=>x!==q.id);
+  if(kind==='known')kn.push(q.id);else if(kind==='revisit')rv.push(q.id);
+  ls.set(KEYS.known,kn);ls.set(KEYS.revisit,rv);
+  toast(kind==='known'?t('knownmsg'):(kind==='revisit'?t('revmsg'):t('removedmsg')));
+  navCounts();
+}
+function swipe(el,onLeft,onRight){
+  if(!el)return;let x0=null,y0=0;
+  el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0==null)return;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;x0=null;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0){onLeft&&onLeft()}else{onRight&&onRight()}}},{passive:true});
+}
+function reader(setName){
+  if(S.rd.set!==setName)S.rd={set:setName,sub:'All',i:0};
+  const mine=ids(setName);
+  const all=BANK.filter(q=>mine.includes(q.id));
+  const subs=[...new Set(all.map(q=>q.sub))];
+  let items=S.rd.sub==='All'?all:all.filter(q=>q.sub===S.rd.sub);
+  if(S.rd.sub!=='All'&&!items.length){S.rd.sub='All';items=all}
+  if(S.rd.i>=items.length)S.rd.i=Math.max(0,items.length-1);
+  let h='<div class="card"><h2>'+(setName==='known'?'✓ ':'↺ ')+t(setName)+' ('+all.length+')</h2><p class="mu">'+t(setName+'note')+'</p>'+
+    '<div class="chips"><button class="chip '+(S.rd.sub==='All'?'on':'')+'" data-s="All">'+t('all')+'</button>'+
+    subs.map(s=>'<button class="chip '+(S.rd.sub===s?'on':'')+'" data-s="'+esc(s)+'">'+esc(subName(s))+'</button>').join('')+'</div></div>';
+  const bindChips=()=>$('app').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.rd.sub=b.dataset.s;S.rd.i=0;reader(setName)});
+  if(!items.length){$('app').innerHTML=h+'<div class="card mu">'+t('empty'+setName)+'</div>';bindChips();return}
+  const q=items[S.rd.i];
+  const other=setName==='known'?'revisit':'known';
+  h+='<div class="card" id="rc"><div class="qtop"><div><span class="tag">'+esc(subName(q.sub))+'</span>'+prevTags(q)+'<span class="tag">'+(S.rd.i+1)+'/'+items.length+'</span></div></div>'+
+    '<div class="q">'+esc(qText(q))+'</div>'+
+    q.opts.map((o,k)=>'<div class="opt st'+(k===q.a?' ok':'')+'"><b>'+'ABCD'[k]+'</b><span>'+esc(o)+(k===q.a?' ✓':'')+'</span></div>').join('')+
+    '<div class="ex ok"><strong>'+t('whyok')+':</strong>'+esc(exText(q))+'</div>'+
+    '<div class="mk">'+(setName==='revisit'?'<button class="kn" id="mv">✓ '+t('nowknow')+'</button>':'<button class="dk" id="mv">↺ '+t('nowdont')+'</button>')+'</div>'+
+    '<p class="mu" style="text-align:center;margin:8px 0 0">'+t(setName==='revisit'?'swiperev':'swipeknown')+'</p></div>'+
+    '<div class="row"><button class="btn sec" id="pv"'+(S.rd.i?'':' disabled')+'>'+t('prevq')+'</button><button class="btn" id="nx"'+(S.rd.i<items.length-1?'':' disabled')+'>'+t('next')+'</button></div>'+
+    '<div class="row"><button class="btn sec" id="pr">'+t('practiceset')+'</button><button class="btn sec" id="rm">'+t('remove')+'</button></div>';
+  $('app').innerHTML=h;bindChips();
+  const go=d=>{const n=S.rd.i+d;if(n>=0&&n<items.length){S.rd.i=n;reader(setName)}};
+  const move=()=>{mark(q,other);reader(setName)};
+  $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
+  $('mv').onclick=move;
+  $('rm').onclick=()=>{mark(q,'');reader(setName)};
+  $('pr').onclick=()=>start('practice',items);
+  if(setName==='revisit')swipe($('rc'),()=>go(1),move);else swipe($('rc'),move,()=>go(1));
+}
+
+/* =====================================================================
+   Access control (Firebase): one-time activation codes, admin panel
+   ===================================================================== */
+const CFG={
+  apiKey:"AIzaSyCM-jKxxIDjTaKIorS1qZTWtfHMG88H4ko",
+  authDomain:"appsc-practice-29b18.firebaseapp.com",
+  projectId:"appsc-practice-29b18",
+  storageBucket:"appsc-practice-29b18.firebasestorage.app",
+  messagingSenderId:"270052921986",
+  appId:"1:270052921986:web:c90708cf2b34a474f59a9b"
+};
+const CONTACT_EN='Contact the admin to get your activation code.';
+const CONTACT_TE='యాక్టివేషన్ కోడ్ కోసం అడ్మిన్‌కు కాల్ చేయండి.';
+
+const ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';           /* 32 symbols, no I O 0 1 */
+function genCode(){const b=new Uint8Array(12);crypto.getRandomValues(b);let s='';for(const x of b)s+=ALPHA[x&31];return s}
+const fmtCode=c=>String(c).replace(/(.{4})(?=.)/g,'$1-');
+const normCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function sha256Hex(s){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function qid(en,used){let h=5381;for(let i=0;i<en.length;i++)h=((h*33)^en.charCodeAt(i))>>>0;let id='q'+h.toString(36);let n=1;while(used.has(id)){id='q'+h.toString(36)+'_'+(n++)}used.add(id);return id}
+function cleanQ(q){
+  if(!q||typeof q!=='object')return null;
+  const sub=String(q.sub||'').trim(),en=String(q.en||'').trim();
+  const opts=Array.isArray(q.opts)?q.opts.map(x=>String(x)):[];
+  if(!sub||!en||opts.length<2||opts.length>4||!Number.isInteger(q.a)||q.a<0||q.a>=opts.length)return null;
+  const prev=Array.isArray(q.prev)?q.prev.filter(p=>p&&typeof p==='object').map(p=>({y:String(p.y||''),d:String(p.d||''),p:String(p.p||'')})):[];
+  const img=/^(https?:\/\/|data:image\/|[\w.\/-]+\.(png|jpe?g|webp|gif|svg)$)/i.test(String(q.img||''))?String(q.img):'';
+  return {sub,img,topic:String(q.topic||'').trim().slice(0,60),en,te:String(q.te||''),opts,a:q.a,exEn:String(q.exEn||''),exTe:String(q.exTe||''),prev};
+}
+function setBank(items){
+  const used=new Set();
+  BANK=(items||[]).map(cleanQ).filter(Boolean).map(q=>({...q,id:qid(q.en,used)}));
+  if(S.sub!=='All'&&!BANK.some(q=>q.sub===S.sub))S.sub='All';
+}
+
+let fb=null,auth=null,db=null;
+async function loadFirebase(){
+  const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  const [a,u,f]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  return {...a,...u,...f};
+}
+function showOnly(id){['boot','setup','gate','admin','root'].forEach(x=>{const e=$(x);if(e)e.classList.toggle('hide',x!==id)})}
+
+/* ---------- question bank loading (cached, refreshed when admin publishes) ---------- */
+async function remoteVersion(){
+  try{const m=await fb.getDoc(fb.doc(db,'meta','app'));NOTICE=m.exists()?(m.data().notice||''):'';return m.exists()?m.data().version:0}catch(e){return null}
+}
+async function loadBank(){
+  const ver=await remoteVersion();
+  const cached=ls.get('bankcache',null);
+  if(cached&&ver!=null&&cached.ver===ver)return cached.items;
+  if(ver==null&&cached)return cached.items;                 /* offline: use what we have */
+  const snap=await fb.getDocs(fb.collection(db,'bank'));
+  const items=snap.docs.map(d=>d.data()).sort((x,y)=>x.order-y.order).flatMap(c=>c.items||[]);
+  ls.set('bankcache',{ver,items});
+  return items;
+}
+let lastCheck=Date.now();
+async function checkUpdates(){
+  if(S.view==='quiz'||Date.now()-lastCheck<60000)return;
+  lastCheck=Date.now();
+  try{
+    const ver=await remoteVersion();const cached=ls.get('bankcache',null);
+    if(ver!=null&&(!cached||cached.ver!==ver)){setBank(await loadBank());render();toast(L()?'ప్రశ్నలు నవీకరించబడ్డాయి':'Questions updated')}
+  }catch(e){}
+}
+function appStart(){
+  S.lang=ls.get('ag2_lang','en');
+  $('l-en').onclick=()=>{S.lang='en';ls.set('ag2_lang','en');render()};
+  $('l-te').onclick=()=>{S.lang='te';ls.set('ag2_lang','te');render()};
+  S.view='home';render();
+  if(!BANK.length)$('app').innerHTML='<div class="card mu">'+(L()?'ప్రశ్నలు ఇంకా అందుబాటులో లేవు. త్వరలో చూడండి.':'No questions have been published yet. Please check back soon.')+'</div>';
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdates()});
+}
+
+/* ---------- student: activation gate ---------- */
+const MSG={
+  bad:'Invalid or already used code. · కోడ్ చెల్లదు లేదా ఇప్పటికే వాడబడింది.',
+  net:'Could not connect. Check your internet and try again. · కనెక్ట్ కాలేదు, ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.',
+  off:'Your access has been turned off. Please contact the admin. · మీ యాక్సెస్ నిలిపివేయబడింది. అడ్మిన్‌ను సంప్రదించండి.',
+  len:'Enter all 12 characters. · మొత్తం 12 అక్షరాలు నమోదు చేయండి.'
+};
+let fails=0;
+function showGate(msg){
+  showOnly('gate');
+  $('contact').textContent=CONTACT_EN+' '+CONTACT_TE;
+  $('gmsg').textContent=msg||'';
+  const inp=$('code');
+  inp.oninput=()=>{inp.value=fmtCode(normCode(inp.value).slice(0,12))};
+  inp.onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+  $('go').onclick=redeem;
+}
+async function redeem(){
+  const code=normCode($('code').value);
+  if(code.length!==12){$('gmsg').textContent=MSG.len;return}
+  const btn=$('go');btn.disabled=true;$('gmsg').textContent='…';
+  try{
+    const uid=auth.currentUser.uid,h=await sha256Hex(code);
+    const batch=fb.writeBatch(db);
+    batch.update(fb.doc(db,'codes',h),{status:'used',usedBy:uid,usedAt:fb.serverTimestamp()});
+    batch.set(fb.doc(db,'users',uid),{codeHash:h,active:true,createdAt:fb.serverTimestamp()});
+    await batch.commit();
+    $('gmsg').textContent='';
+    await launch(auth.currentUser);
+  }catch(e){
+    const bad=e&&(e.code==='permission-denied'||e.code==='not-found'||e.code==='failed-precondition');
+    $('gmsg').textContent=bad?MSG.bad:MSG.net;
+    if(bad)fails++;
+    setTimeout(()=>{btn.disabled=false},Math.min(fails,5)*1500);
+    if(!bad)btn.disabled=false;
+  }
+}
+async function launch(user){
+  NS=user.uid+':';
+  showOnly('root');
+  try{setBank(await loadBank())}catch(e){setBank([])}
+  appStart();
+}
+async function enterStudent(user){
+  NS=user.uid+':';
+  try{
+    const u=await fb.getDoc(fb.doc(db,'users',user.uid));
+    if(u.exists()){u.data().active?await launch(user):showGate(MSG.off);return}
+    showGate();
+  }catch(e){showGate(MSG.net)}
+}
+function initStudent(){
+  fb.onAuthStateChanged(auth,async user=>{
+    if(!user){try{await fb.signInAnonymously(auth)}catch(e){showGate(MSG.net)}return}
+    if(!user.isAnonymous&&user.email){await fb.signOut(auth);return}   /* admins use #admin */
+    await enterStudent(user);
+  });
+}
+
+/* ---------- admin ---------- */
+const A={tab:'codes',filter:'all',codes:[],users:{},meta:null,user:null,fresh:[]};
+const dt=ts=>{try{return ts&&ts.toDate?ts.toDate().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}catch(e){return ''}};
+async function copyText(s){
+  try{await navigator.clipboard.writeText(s);return true}catch(e){
+    const ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok;
+  }
+}
+function adminLogin(msg){
+  showOnly('admin');
+  $('admin').innerHTML='<div class="gate"><div class="card"><h2>Admin sign in</h2>'+
+    '<input class="in" id="ae" type="email" placeholder="Email" autocomplete="username">'+
+    '<input class="in" id="ap" type="password" placeholder="Password" autocomplete="current-password" style="margin-top:8px">'+
+    '<button class="btn" id="al">Sign in</button><p id="am" class="err">'+esc(msg||'')+'</p></div></div>';
+  $('admin').onclick=null;
+  const go=async()=>{
+    $('am').textContent='…';
+    try{await fb.signInWithEmailAndPassword(auth,$('ae').value.trim(),$('ap').value)}
+    catch(e){$('am').textContent='Sign-in failed ('+(e.code||'error')+')'}
+  };
+  $('al').onclick=go;$('ap').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+async function loadAdminData(){
+  const cs=await fb.getDocs(fb.query(fb.collection(db,'codes'),fb.orderBy('createdAt','desc')));
+  A.codes=cs.docs.map(d=>({id:d.id,...d.data()}));
+  const us=await fb.getDocs(fb.collection(db,'users'));A.users={};us.docs.forEach(d=>{A.users[d.id]=d.data()});
+  const m=await fb.getDoc(fb.doc(db,'meta','app'));A.meta=m.exists()?m.data():null;
+}
+async function adminHome(user){
+  A.user=user;showOnly('admin');
+  $('admin').innerHTML='<div class="gate"><div class="card mu">Loading…</div></div>';
+  try{await loadAdminData()}catch(e){
+    $('admin').innerHTML='<div class="gate"><div class="card"><h2>Not an admin</h2><p class="mu">This account cannot manage the app. Check the admin ID in your Firestore rules.</p><button class="btn sec" data-act="signout">Sign out</button></div></div>';
+    $('admin').onclick=adminClick;return;
+  }
+  renderAdmin();
+}
+function codeLine(c){return (c.label?c.label+': ':'')+fmtCode(c.code)}
+function renderAdmin(){
+  const tabs=[['codes','Codes'],['questions','Questions'],['preview','Preview']];
+  let h='<div class="top"><h1>Admin</h1><div><button class="chip" data-act="signout">Sign out</button></div></div>'+
+    '<p class="mu" style="margin:0 0 8px">'+esc(A.user.email||'')+'</p>'+
+    '<div class="nav">'+tabs.map(([k,l])=>'<button class="'+(A.tab===k?'on':'')+'" data-act="tab" data-v="'+k+'">'+l+'</button>').join('')+'</div>';
+  if(A.tab==='codes'){
+    const un=A.codes.filter(c=>c.status!=='used'),us=A.codes.filter(c=>c.status==='used');
+    h+='<div class="card"><h2>Generate activation codes</h2><p class="mu">Each code is 12 characters and works once. After someone uses it, it stops working for everyone else.</p>'+
+      '<div class="row"><input class="in" id="gn" type="number" min="1" max="100" value="10" aria-label="How many"><input class="in" id="gl" type="text" placeholder="Label (optional, e.g. name)" maxlength="40"></div>'+
+      '<button class="btn" data-act="gen">Generate</button></div>';
+    if(A.fresh.length)h+='<div class="card"><h2>Just generated ('+A.fresh.length+')</h2><div class="fresh">'+esc(A.fresh.map(codeLine).join('\n'))+'</div><button class="btn sec" data-act="copyfresh">Copy all</button></div>';
+    h+='<div class="card"><h2>Codes · '+A.codes.length+' total · '+un.length+' unused · '+us.length+' used</h2>'+
+      '<div class="chips" style="margin-bottom:8px">'+[['all','All'],['unused','Unused'],['used','Used']].map(([k,l])=>'<button class="chip '+(A.filter===k?'on':'')+'" data-act="filter" data-v="'+k+'">'+l+'</button>').join('')+
+      '<button class="chip" data-act="copyunused"'+(un.length?'':' disabled')+'>Copy all unused</button></div>';
+    const rows=A.codes.filter(c=>A.filter==='all'||(A.filter==='used'?c.status==='used':c.status!=='used'));
+    if(!rows.length)h+='<p class="mu">No codes here yet.</p>';
+    h+=rows.map(c=>{
+      const used=c.status==='used',u=used?A.users[c.usedBy]:null,off=u&&u.active===false;
+      return '<div class="crow"><div class="cc"><code>'+esc(fmtCode(c.code))+'</code>'+
+        (used?'<span class="bd '+(off?'r':'x')+'">'+(off?'Revoked':'Used')+'</span>':'<span class="bd u">Unused</span>')+
+        '<div class="mu">'+esc((c.label||'')+(c.label&&used?' · ':'')+(used?dt(c.usedAt):''))+'</div></div>'+
+        '<button class="chip" data-act="copy" data-v="'+esc(c.code)+'">Copy</button>'+
+        (used&&c.usedBy?'<button class="chip" data-act="toggleuser" data-u="'+esc(c.usedBy)+'" data-on="'+(off?'1':'0')+'">'+(off?'Restore':'Revoke')+'</button>':'')+
+        (!used?'<button class="chip" data-act="del" data-v="'+esc(c.id)+'">Delete</button>':'')+'</div>';
+    }).join('')+'</div>';
+  }else if(A.tab==='questions'){
+    h+='<div class="card"><h2>Question bank</h2><p class="mu">'+(A.meta?A.meta.count+' questions · updated '+esc(new Date(A.meta.version).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'Nothing published yet.')+
+      '<br>Students get changes the next time they open the page or come back to it.</p>'+
+      '<div class="stat4"><div><b>'+(A.meta?A.meta.count:0)+'</b>Questions</div><div><b>'+A.codes.length+'</b>Codes</div><div><b>'+A.codes.filter(c=>c.status==='used').length+'</b>Students</div><div><b>'+A.codes.filter(c=>c.status!=='used').length+'</b>Unused</div></div><button class="btn sec" data-act="download"'+(A.meta?'':' disabled')+'>Download current bank (JSON)</button></div>'+
+      '<div class="card"><h2>Running banner (students see it on the home page)</h2><input class="in" id="nt" maxlength="200" placeholder="e.g. New Group 2 mock questions added today!" value="'+esc((A.meta&&A.meta.notice)||'')+'"><button class="btn sec" data-act="notice">Save banner</button></div>'+
+      '<div class="card"><h2>Add one question (with optional image)</h2><div class="row"><select id="aq_s">'+Object.keys(SUBS).map(k=>'<option value="'+k+'">'+SUBS[k][0]+'</option>').join('')+'</select><input class="in" id="aq_t" placeholder="Topic (optional)"></div><textarea id="aq_q" placeholder="Question (English)"></textarea><textarea id="aq_te" placeholder="Question (Telugu, optional)" style="margin-top:6px"></textarea>'+[0,1,2,3].map(k=>'<input class="in" id="aq_o'+k+'" placeholder="Option '+'ABCD'[k]+'" style="margin-top:6px">').join('')+'<div class="row" style="margin-top:6px"><select id="aq_a"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select></div><textarea id="aq_e" placeholder="Explanation (optional)" style="margin-top:6px"></textarea><input type="file" id="aq_i" accept="image/*" style="margin-top:6px;width:100%"><button class="btn" data-act="addq">Add and publish</button><p id="aqm" class="mu"></p></div>'+
+      '<div class="card"><h2>Publish questions</h2><p class="mu">JSON can include <code>"img"</code> (image link or path) and <code>"topic"</code> per question.</p>'+
+      '<select id="qm"><option value="replace">Replace the whole bank</option><option value="append">Add to the existing bank</option></select>'+
+      '<input type="file" id="qf" accept=".json,application/json" style="margin-top:8px;width:100%">'+
+      '<textarea id="qt" placeholder="Or paste JSON here" style="margin-top:8px"></textarea>'+
+      '<button class="btn" data-act="publish">Publish to all students</button><p id="qmsg" class="mu"></p></div>';
+  }else{
+    h+='<div class="card"><h2>Preview as a student</h2><p class="mu">Opens the student view with the current questions. Your own practice data stays separate from students.</p><button class="btn" data-act="preview">Open student view</button></div>';
+  }
+  $('admin').innerHTML=h;$('admin').onclick=adminClick;
+}
+async function adminClick(e){
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const act=b.dataset.act,v=b.dataset.v;
+  const arm=hint=>{if(b.dataset.arm!=='1'){b.dataset.arm='1';const o=b.textContent;b.textContent='Tap again to confirm';if(hint)hint();setTimeout(()=>{b.dataset.arm='';b.textContent=o},10000);return false}return true};
+  try{
+    if(act==='tab'){A.tab=v;renderAdmin()}
+    else if(act==='filter'){A.filter=v;renderAdmin()}
+    else if(act==='signout'){await fb.signOut(auth);location.reload()}
+    else if(act==='gen'){
+      const n=Math.max(1,Math.min(100,parseInt($('gn').value,10)||1)),label=$('gl').value.trim();
+      b.disabled=true;
+      const batch=fb.writeBatch(db),made=[];
+      for(let i=0;i<n;i++){const c=genCode(),h=await sha256Hex(c);batch.set(fb.doc(db,'codes',h),{code:c,label,status:'unused',createdAt:fb.serverTimestamp()});made.push({code:c,label})}
+      await batch.commit();A.fresh=made;await loadAdminData();renderAdmin();toast('Generated '+n);
+    }
+    else if(act==='copy'){toast(await copyText(fmtCode(v))?'Copied':'Copy failed')}
+    else if(act==='copyfresh'){toast(await copyText(A.fresh.map(codeLine).join('\n'))?'Copied':'Copy failed')}
+    else if(act==='copyunused'){toast(await copyText(A.codes.filter(c=>c.status!=='used').map(codeLine).join('\n'))?'Copied':'Copy failed')}
+    else if(act==='toggleuser'){await fb.updateDoc(fb.doc(db,'users',b.dataset.u),{active:b.dataset.on==='1'});await loadAdminData();renderAdmin()}
+    else if(act==='del'){if(!arm())return;await fb.deleteDoc(fb.doc(db,'codes',v));A.fresh=[];await loadAdminData();renderAdmin()}
+    else if(act==='download'){
+      NS='admin:';const items=await loadBank();
+      const url=URL.createObjectURL(new Blob([JSON.stringify(items,null,1)],{type:'application/json'}));
+      const a=document.createElement('a');a.href=url;a.download='questions.json';document.body.appendChild(a);a.click();a.remove();
+    }
+    else if(act==='publish'){
+      const msg=$('qmsg');let text=$('qt').value;const f=$('qf').files[0];if(f)text=await f.text();
+      let arr;try{arr=JSON.parse(text)}catch(_){msg.textContent='That is not valid JSON.';return}
+      if(!Array.isArray(arr)){msg.textContent='JSON must be a list [ ... ].';return}
+      let items=arr.map(cleanQ).filter(Boolean);
+      if(!items.length){msg.textContent='No valid questions found.';return}
+      if(!arm(()=>{msg.textContent=items.length+' valid questions found ('+(arr.length-items.length)+' skipped). Tap the button again within 10 seconds to publish.'}))return;
+      b.disabled=true;msg.textContent='Publishing…';
+      if($('qm').value==='append'){
+        const snap=await fb.getDocs(fb.collection(db,'bank'));
+        const old=snap.docs.map(d=>d.data()).sort((x,y)=>x.order-y.order).flatMap(c=>c.items||[]);
+        const seen=new Set(old.map(q=>q.en));items=old.concat(items.filter(q=>!seen.has(q.en)));
+      }
+      await publishBank(items);await loadAdminData();renderAdmin();toast('Published '+items.length+' questions');
+    }
+    else if(act==='notice'){await fb.updateDoc(fb.doc(db,'meta','app'),{notice:$('nt').value.trim()});await loadAdminData();renderAdmin();toast('Banner saved')}
+    else if(act==='addq'){
+      const m=$('aqm'),o=[0,1,2,3].map(k=>$('aq_o'+k).value.trim()).filter(Boolean);
+      if(!$('aq_q').value.trim()||o.length<2){m.textContent='Enter the question and at least 2 options.';return}
+      let img='';const f=$('aq_i').files[0];
+      if(f){m.textContent='Compressing image…';img=await shrink(f)}
+      const q=cleanQ({sub:$('aq_s').value,topic:$('aq_t').value,en:$('aq_q').value,te:$('aq_te').value,opts:o,a:+$('aq_a').value,exEn:$('aq_e').value,exTe:$('aq_e').value,prev:[],img});
+      if(!q){m.textContent='Correct answer must be one of the options you filled.';return}
+      b.disabled=true;m.textContent='Publishing…';NS='admin:';const old=await loadBank();await publishBank(old.concat([q]));await loadAdminData();renderAdmin();toast('Question added');
+    }
+    else if(act==='preview'){
+      ADMIN_PREVIEW=true;NS='admin:';showOnly('root');setBank(await loadBank());appStart();
+    }
+  }catch(err){const em='Error: '+(err.code||err.message||'failed');toast(em);const qm=$('qmsg');if(qm)qm.textContent=em;if(b)b.disabled=false}
+}
+function shrink(f){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const r=Math.min(1,700/im.width),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75))};im.onerror=()=>no(new Error('bad image'));im.src=URL.createObjectURL(f)})}
+async function publishBank(items){
+  const old=await fb.getDocs(fb.collection(db,'bank'));
+  const batch=fb.writeBatch(db);
+  old.forEach(d=>batch.delete(d.ref));
+  let ch=[],sz=0,n=0;const flush=()=>{if(ch.length){batch.set(fb.doc(db,'bank','c'+String(n++).padStart(3,'0')),{order:n-1,items:ch});ch=[];sz=0}};
+  for(const q of items){const l=JSON.stringify(q).length;if(sz+l>600000||ch.length>=80)flush();ch.push(q);sz+=l}flush();
+  batch.set(fb.doc(db,'meta','app'),{version:Date.now(),count:items.length,notice:(A.meta&&A.meta.notice)||''});
+  await batch.commit();
+}
+function initAdmin(){
+  fb.onAuthStateChanged(auth,user=>{
+    if(user&&!user.isAnonymous&&user.email)adminHome(user);else adminLogin();
+  });
+}
+
+/* ---------- start ---------- */
+async function boot(){
+  if(!CFG.apiKey||CFG.apiKey.startsWith('PASTE')){showOnly('setup');return}
+  try{fb=await loadFirebase();const app=fb.initializeApp(CFG);auth=fb.getAuth(app);db=fb.getFirestore(app)}
+  catch(e){showOnly('setup');return}
+  addEventListener('hashchange',()=>location.reload());
+  if(location.hash==='#admin')initAdmin();else initStudent();
+}
+boot();
+
+</script>
+</body>
+</html>
